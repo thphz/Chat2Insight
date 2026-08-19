@@ -1,0 +1,76 @@
+# ===== Chat2Insight Docker Compose =====
+# Postgres + pgvector, Redis, FastAPI backend, Celery worker, Next.js frontend
+# Usage: docker compose up --build
+# Copy .env.example to .env and fill in real values before running.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: c2i-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-chat2insight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chat2insight}
+      POSTGRES_DB: ${POSTGRES_DB:-chat2insight}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chat2insight} -d ${POSTGRES_DB:-chat2insight}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: c2i-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: c2i-backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-chat2insight}:${POSTGRES_PASSWORD:-chat2insight}@postgres:5432/${POSTGRES_DB:-chat2insight}
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker:
+    build: ./backend
+    container_name: c2i-worker
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-chat2insight}:${POSTGRES_PASSWORD:-chat2insight}@postgres:5432/${POSTGRES_DB:-chat2insight}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A app.worker.celery_app worker --loglevel=info --concurrency=2
+
+  frontend:
+    build: ./frontend
+    container_name: c2i-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,32 @@
+{"text": "gà giá bao nhiêu một con vậy", "intent": "PRICE_INQUIRY", "entities": {}}
+{"text": "1 con gà giống giá bao nhiêu", "intent": "PRICE_INQUIRY", "entities": {}}
+{"text": "giá bán gà ri 1 con là bao nhiêu", "intent": "PRICE_INQUIRY", "entities": {"BREED": "Ri"}}
+{"text": "cho mình hỏi giá 500 con gà thả vườn", "intent": "PRICE_INQUIRY", "entities": {"QUANTITY": "500", "BREED": "Thả Vườn"}}
+{"text": "giá gà tàu vàng bao nhiêu ạ", "intent": "PRICE_INQUIRY", "entities": {"BREED": "Tàu Vàng"}}
+{"text": "bên mình còn hàng gà 100 con không", "intent": "AVAILABILITY", "entities": {"QUANTITY": "100"}}
+{"text": "còn gà trống không hay hết rồi", "intent": "AVAILABILITY", "entities": {}}
+{"text": "mình cần đặt 200 con gà ai cập", "intent": "PURCHASE_INTENT", "entities": {"QUANTITY": "200", "BREED": "Ai Cập"}}
+{"text": "lấy bao nhiêu con thì được giao miễn phí", "intent": "QUANTITY_INQUIRY", "entities": {}}
+{"text": "mình muốn mua số lượng lớn khoảng 1000 con", "intent": "QUANTITY_INQUIRY", "entities": {"QUANTITY": "1000"}}
+{"text": "bên mình ship qua bình dương được không", "intent": "DELIVERY_INQUIRY", "entities": {"LOCATION": "Bình Dương"}}
+{"text": "giao hàng ở tphcm mất bao lâu", "intent": "DELIVERY_INQUIRY", "entities": {"LOCATION": "tphcm"}}
+{"text": "có gửi ra đà nẵng không ạ", "intent": "DELIVERY_INQUIRY", "entities": {"LOCATION": "Đà Nẵng"}}
+{"text": "cho em đặt 300 con gà đông tảo", "intent": "PURCHASE_INTENT", "entities": {"QUANTITY": "300", "BREED": "Đông Tảo"}}
+{"text": "ok vậy mình chốt 200 con, gửi stk để chuyển khoản", "intent": "PURCHASE_INTENT", "entities": {"QUANTITY": "200"}}
+{"text": "mình đặt cọc trước 1 nửa, địa chỉ nhận hàng ở long an", "intent": "PURCHASE_INTENT", "entities": {"LOCATION": "Long An"}}
+{"text": "gà giao về bị chết gần hết rồi, bên mình lo liệu sao", "intent": "COMPLAINT", "entities": {}}
+{"text": "gà bên mình yếu quá nuôi không nổi", "intent": "COMPLAINT", "entities": {}}
+{"text": "hướng dẫn cách nuôi gà con mới nở", "intent": "SUPPORT", "entities": {"AGE": "mới nở"}}
+{"text": "gà bị bệnh tiêm phòng bằng gì", "intent": "SUPPORT", "entities": {}}
+{"text": "tuần sau còn chương trình khuyến mãi không", "intent": "FOLLOW_UP", "entities": {}}
+{"text": "khi nào có gà mới báo em nhé", "intent": "FOLLOW_UP", "entities": {}}
+{"text": "sdt 0912345678 gửi bảng giá giúp em", "intent": "PRICE_INQUIRY", "entities": {"PHONE": "0912345678"}}
+{"text": "gà 30 ngày tuổi giá sao", "intent": "PRICE_INQUIRY", "entities": {"AGE": "30 ngày tuổi"}}
+{"text": "bán gà hồ con non 15 ngày không", "intent": "AVAILABILITY", "entities": {"BREED": "Hồ", "AGE": "15 ngày"}}
+{"text": "500 con gà mất bao nhiêu tiền", "intent": "PRICE_INQUIRY", "entities": {"QUANTITY": "500"}}
+{"text": "dạ em gửi địa chỉ ấp 3 xã an hòa để nhận hàng", "intent": "PURCHASE_INTENT", "entities": {"LOCATION": "An Hòa"}}
+{"text": "chào anh, bên mình bán gà giống gì", "intent": "PRODUCT_INQUIRY", "entities": {}}
+{"text": "có gà nòi bán không hay chỉ có gà ri", "intent": "AVAILABILITY", "entities": {"BREED": "Ri"}}
+{"text": "giá 1000 con gà thả vườn là bao nhiêu, giao ở cần thơ", "intent": "PRICE_INQUIRY", "entities": {"QUANTITY": "1000", "BREED": "Thả Vườn", "LOCATION": "Cần Thơ"}}
+{"text": "bên mình có hỗ trợ vận chuyển ra miền tây không", "intent": "DELIVERY_INQUIRY", "entities": {"LOCATION": "Miền Tây"}}
+{"text": "đặt 50 con trước nuôi thử, sau đó lấy thêm", "intent": "PURCHASE_INTENT", "entities": {"QUANTITY": "50"}}

@@ -1,0 +1,41 @@
+# Environment / secrets
+.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# Data - raw data is sensitive (contains customer conversations)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/samples/*
+!data/samples/.gitkeep
+
+# ML artifacts
+ml/models/*
+!ml/models/.gitkeep
+ml/datasets/*.csv
+ml/experiments/
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
